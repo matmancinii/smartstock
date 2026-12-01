@@ -1,0 +1,46 @@
+{
+  "name": "SmartStock - Alerta de Estoque Critico",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "alerta-estoque",
+        "options": {}
+      },
+      "name": "Webhook Alerta SmartStock",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "mensagem_formatada",
+              "value": "=🚨 ALERTA SMARTSTOCK: O produto {{$json.body.nome}} atingiu {{$json.body.quantidade_atual}} unidades (mínimo: {{$json.body.estoque_minimo}}). Sugestão de compra: {{$json.body.sugestao_compra}} unidades."
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Formatar Mensagem de Reposicao",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [480, 300]
+    }
+  ],
+  "connections": {
+    "Webhook Alerta SmartStock": {
+      "main": [
+        [
+          {
+            "node": "Formatar Mensagem de Reposicao",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
