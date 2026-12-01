@@ -1,7 +1,7 @@
 /* SmartStock — aplicação integrada com API REST + SQLite (com fallback local para testes). */
 const $=s=>document.querySelector(s),e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const brl=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}),fd=d=>new Date(d).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"});
-const API="http://localhost:3000/api",KEY="smartstock.v1";let S,apiOnline=false,auth=false,route="dashboard",F={q:"",cat:"",sit:"",ord:"nome",mp:"",mt:"",d1:"",d2:"",rt:"geral",rc:"",rd1:"",rd2:""},chat=[];
+const API="/api",KEY="smartstock.v1";let S,apiOnline=false,auth=false,route="dashboard",F={q:"",cat:"",sit:"",ord:"nome",mp:"",mt:"",d1:"",d2:"",rt:"geral",rc:"",rd1:"",rd2:""},chat=[];
 const st=p=>p.qty<=0?"out":p.qty<=p.min?"low":"ok",BD={ok:["Normal","g1"],low:["Estoque baixo","y1"],out:["Sem estoque","r1"]};
 const badge=p=>`<span class="bd ${BD[st(p)][1]}">${BD[st(p)][0]}</span>`;
 

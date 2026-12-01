@@ -1,7 +1,7 @@
 const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
 
-const dbPath = path.resolve(__dirname, '../database/database.sqlite');
+const dbPath = process.env.VERCEL ? '/tmp/database.sqlite' : path.resolve(__dirname, '../database/database.sqlite');
 const db = new sqlite3.Database(dbPath);
 
 db.serialize(() => {
