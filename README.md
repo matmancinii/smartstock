@@ -1,6 +1,6 @@
 # SmartStock — Sistema Inteligente de Gestão de Estoque
 
-Plataforma web full-stack desenvolvida para o **Programa de Estágio de Férias — Desenvolvimento de Software (DEV), Eniac**, integrando Front-end dark-mode moderno, API REST em Node.js + Express, Banco de Dados SQLite, automação com n8n e Assistente Inteligente.
+Plataforma web full-stack desenvolvida, integrando Front-end dark-mode moderno, API REST em Node.js + Express, Banco de Dados SQLite, automação com n8n e Assistente Inteligente.
 
 ## Como Executar o Projeto
 
