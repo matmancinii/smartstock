@@ -32,7 +32,7 @@ O conteúdo do repositório foi substituído pelo projeto funcional aberto no VS
 1. No GitHub, confira o projeto na branch `main`.
 2. Entre em Render, conecte sua conta GitHub e crie um Blueprint a partir deste repositório. O arquivo `render.yaml` cria o serviço web e PostgreSQL, com credenciais injetadas como variáveis.
 3. Aguarde o deploy e copie o domínio público `https://...onrender.com` exibido no painel.
-4. Conecte pgAdmin ao PostgreSQL do Render usando os dados de **External connection** exibidos no painel, abra o Query Tool e execute `schema.sql` uma vez.
+4. Aguarde a primeira inicialização: o servidor aplica `schema.sql` automaticamente e cria os dados demonstrativos caso o banco esteja vazio.
 5. Abra `https://<dominio>/api-docs` e teste os endpoints. O front-end fica em `https://<dominio>/`.
 6. Atualize o README com o domínio real, tire as capturas e grave o vídeo da integração.
 
