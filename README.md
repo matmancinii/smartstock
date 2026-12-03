@@ -62,6 +62,8 @@ Consulte os detalhes e formatos de requisição no Swagger. Regras centrais: mov
 
 O plano por aula, com os passos para completar as evidências, está em [`docs/entregas-aulas-6-8.md`](docs/entregas-aulas-6-8.md). Requisitos, arquitetura e modelo de dados estão em `docs/01-requisitos.md`, `docs/02-arquitetura.md` e `docs/03-modelo-banco.md`.
 
+O roteiro de gravação da Aula 8 adaptado ao deploy público está em [`docs/roteiro-video-aula-8.md`](docs/roteiro-video-aula-8.md).
+
 As imagens reais das telas e do Swagger ainda precisam ser capturadas. Adicione-as em `docs/img/` e confira os nomes dos arquivos referenciados antes de entregar. Para comprovar a Aula 8, grave a interface registrando uma movimentação, a resposta da API e a alteração persistida no PostgreSQL.
 
 ## Publicar a API e o Swagger no Render

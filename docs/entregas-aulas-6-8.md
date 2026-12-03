@@ -26,7 +26,7 @@ O conteúdo do repositório foi substituído pelo projeto funcional aberto no VS
 - [x] Publicar o serviço e registrar o Swagger: [https://smartstock-api-pj41.onrender.com/api-docs/](https://smartstock-api-pj41.onrender.com/api-docs/).
 - [x] Confirmar API conectada ao PostgreSQL Render; o dashboard respondeu com 5 produtos demonstrativos.
 - [ ] Capturas reais do Swagger em `docs/img/`.
-- [ ] Vídeo mostrando interface, chamada da API, saldo e histórico persistidos no PostgreSQL.
+- [ ] Vídeo mostrando interface, chamada da API, saldo e histórico persistidos no PostgreSQL. Roteiro: [`roteiro-video-aula-8.md`](roteiro-video-aula-8.md).
 
 ## Passos para publicar a API
 
