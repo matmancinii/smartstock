@@ -5,7 +5,7 @@ Duração estimada: **4 min 5 s**. O projeto está hospedado no Render; use as U
 ## Antes de gravar
 
 1. No Render, confirme que o serviço `smartstock-api` está **Live**. Abra a interface em [https://smartstock-api-pj41.onrender.com/](https://smartstock-api-pj41.onrender.com/) e o [Swagger em `/api-docs`](https://smartstock-api-pj41.onrender.com/api-docs/). O plano gratuito pode adormecer; abra a página antes e espere carregar completamente.
-2. No pgAdmin, conecte-se ao PostgreSQL criado no Render usando os dados de **External connection**. Use `smartstock` como database e `Require` no modo SSL, se solicitado. O pgAdmin verá a mesma base usada pela API. Dê à conexão um nome claro, por exemplo `SmartStock — Render`.
+2. No pgAdmin, conecte-se ao banco PostgreSQL criado no Render usando os dados de **External connection**. O pgAdmin verá a mesma base usada pela API. Dê à conexão um nome claro, por exemplo `SmartStock — Render`.
 3. Confirme que as tabelas `produtos` e `movimentacoes` existem e que há cinco produtos demonstrativos. Se ainda não houver, aguarde o serviço iniciar: `schema.sql` é aplicado automaticamente.
 4. Deixe o pgAdmin na árvore do banco, o navegador na interface e outra aba no Swagger. Feche notificações. Não deixe senhas, URLs com credenciais ou a página Environment do Render visíveis na gravação.
 
@@ -25,7 +25,7 @@ Duração estimada: **4 min 5 s**. O projeto está hospedado no Render; use as U
 
 ### 3. Login e dashboard — 25 s
 
-**Mostrar:** entre na interface com o login demonstrativo `admin@smartstock.com` / `123456` e apresente o dashboard.
+**Mostrar:** entre na interface com o login demonstrativo e apresente o dashboard.
 
 **Falar:** “Após entrar, o dashboard exibe os dados atuais do estoque. Esses indicadores vêm da rota `GET /api/dashboard`.”
 
