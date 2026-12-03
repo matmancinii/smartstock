@@ -1,9 +1,13 @@
-# SmartStock
-- [x] Identidade visual baseada na referência enviada e painel de indicadores.
+# SmartStock — pendências de desenvolvimento
+
+Este roadmap acompanha a implementação do produto. Para as entregas acadêmicas e evidências, consulte [`../docs/entregas-aulas-6-8.md`](../docs/entregas-aulas-6-8.md).
+
+- [x] Identidade visual e dashboard.
 - [x] Produtos: cadastro, edição, exclusão, busca, filtros e ordenação.
-- [ ] Movimentações com bloqueio de saldo negativo e histórico filtrável.
-- [ ] Relatórios e exportação/cópia CSV.
-- [ ] Configurações e restauração dos dados demonstrativos.
-- [ ] Validar fluxos REST e fallback local no navegador.
-- [ ] Login seguro: aguarda resposta sobre perfis e ativação de Cloud.
-- [ ] Assistente IA: aguarda escolhas de conversas e armazenamento.
+- [x] Movimentações: entradas/saídas, validação de saldo e histórico filtrável.
+- [x] Relatórios e exportação/cópia CSV.
+- [x] Configurações e restauração dos dados demonstrativos.
+- [x] Integração REST com fallback local para demonstração.
+- [ ] Confirmar autenticação Supabase com as credenciais do ambiente de entrega.
+- [ ] Validar a integração front-end/API/PostgreSQL no ambiente final e registrar evidências.
+- [ ] Confirmar se o assistente IA deve estar conectado a um serviço funcional; a presença de uma tela não comprova integração com IA.

@@ -1,61 +1,84 @@
-# SmartStock — Sistema Inteligente de Gestão de Estoque
+# SmartStock
 
-Plataforma web full-stack desenvolvida, integrando Front-end dark-mode moderno, API REST em Node.js + Express, Banco de Dados PostgreSQL, automação com n8n e Assistente Inteligente.
+Sistema web para controle de estoque, com interface React, API REST em Node.js/Express e persistência PostgreSQL. O front-end também oferece modo demonstrativo local quando a API não está acessível.
 
-## Funcionalidades da API
+## Links do projeto
 
-- **Produtos**: cadastrar, listar, atualizar, excluir e pesquisar (`GET /api/produtos?busca=&categoria=&status=&ordenar=&ordem=`). Campos: nome, categoria, descrição, quantidade, estoque mínimo, preço e data de cadastro.
-- **Movimentações**: registrar entrada/saída (atualiza o saldo automaticamente e bloqueia saída maior que o estoque), histórico filtrável por produto, tipo e período (`GET /api/movimentacoes`). Campo opcional de observação.
-- **Dashboard**: `GET /api/dashboard` (total de produtos, quantidade em estoque, estoque baixo, últimas movimentações).
-- **Swagger**: documentação interativa de todas as rotas em **`/api/docs`** (JSON OpenAPI em `/api/docs.json`).
-- **Erros**: respostas JSON `{ "erro": "mensagem" }` com status HTTP adequados (400, 404, 409, 500).
-- Arquitetura em camadas: `routes → controllers → services → PostgreSQL` (`backend/src`).
+- **Repositório GitHub:** https://github.com/matmancinii/smartstock
+- **Protótipo Figma:** https://www.figma.com/make/asFXRQ6Tuu3bmfPnCVLtwL/SmartStock-Estoque?t=GPva0oZPbJs0yDf0-1
+- **Swagger local:** http://localhost:3000/api/docs
+- **Swagger publicado:** substitua pelo endereço do deploy da API seguido de `/api/docs`.
 
-## Como Executar (local)
+## Funcionalidades implementadas
 
-Pré-requisitos: Node 18+ e um PostgreSQL (local, [Neon](https://neon.tech) ou [Supabase](https://supabase.com), ambos com plano gratuito).
+- Cadastro, consulta, edição, exclusão, busca e filtros de produtos.
+- Registro e histórico de entradas e saídas, com validação de saldo.
+- Dashboard com indicadores de estoque.
+- Configurações da empresa e restauração de dados demonstrativos.
+- Relatórios com exportação/cópia CSV.
+- API documentada em OpenAPI/Swagger, incluindo health check e contexto de estoque para integração externa.
+- Tentativa de integração com PostgreSQL e fallback do front-end para dados locais em `localStorage`.
 
-```bash
-# 1. API
+> A integração com o banco depende de `DATABASE_URL`; para demonstrar persistência real, inicie a API com PostgreSQL configurado e confirme o indicador “API conectada” na interface. O fallback local serve para demonstração da interface e não comprova integração com o banco.
+
+## Tecnologias e arquitetura
+
+- Front-end: React 19, TypeScript, TanStack Start e Vite (`frontend/`).
+- API: Node.js 18+, Express e `pg` (`backend/`).
+- Banco: PostgreSQL; esquema em [`backend/database/schema.sql`](backend/database/schema.sql), também inicializado pela API.
+- Contrato HTTP: JSON; especificação OpenAPI em `/api/docs.json` e interface Swagger em `/api/docs`.
+
+Veja os [requisitos](docs/01-documento-requisitos.md), [modelo de dados](docs/02-modelagem-banco-dados.md), [arquitetura](docs/03-arquitetura-solucao.md) e o [checklist de entregas das Aulas 6, 7 e 8](docs/entregas-aulas-6-8.md).
+
+## Executar localmente
+
+### 1. Banco de dados
+
+Disponibilize um PostgreSQL local ou remoto e crie um banco para o projeto. Copie `backend/.env.example` para `backend/.env` (se o arquivo existir) e preencha `DATABASE_URL` com a string de conexão. Não publique arquivos `.env` nem credenciais.
+
+### 2. API
+
+```powershell
 cd backend
-cp .env.example .env          # preencha DATABASE_URL
 npm install
-npm start                     # http://localhost:3000  (Swagger em /api/docs)
-# As tabelas e os dados demonstrativos são criados sozinhos na 1ª execução.
-# Opcional: npm run db:init | npm run db:reset | npm test
-
-# 2. Front-end (em outro terminal)
-cd frontend && npm install && npm run dev     # abra a URL exibida pelo Vite
+npm start
 ```
 
-- `API_PROXY_TARGET` (frontend, dev): muda o destino do proxy (padrão `http://localhost:3000`).
-- `VITE_API_URL` (frontend, produção): URL pública da API, se estiver em outro domínio (defina `CORS_ORIGIN` no backend).
-- Se a API estiver offline, o front usa automaticamente o fallback local (localStorage com dados demonstrativos).
-- O login usa Supabase (variáveis em `frontend/.env`), independente da API.
+A API inicia por padrão em `http://localhost:3000`. A primeira requisição cria o esquema e dados de demonstração caso o banco esteja vazio. Confira `/api/health` e abra `/api/docs`.
 
-## Deploy no Vercel
+### 3. Front-end
 
-Suba o repositório inteiro no GitHub e crie **dois projetos** no Vercel apontando para o mesmo repositório, mudando só o *Root Directory*:
+Em outro terminal, na raiz do projeto:
 
-| Projeto | Root Directory | Variáveis de ambiente |
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Abra o endereço local informado pelo Vite. Em desenvolvimento, o proxy encaminha `/api` para `http://localhost:3000`; para alterar o destino, defina `API_PROXY_TARGET`. Em produção, `VITE_API_URL` aponta para a origem da API.
+
+## Principais rotas da API
+
+| Método | Rota | Uso |
 |---|---|---|
-| API | `backend` | **`DATABASE_URL`** (string de conexão do Postgres), `CORS_ORIGIN` = URL do front (ex.: `https://smartstock-front.vercel.app`), opcional `N8N_WEBHOOK_ALERTA` |
-| Front-end | `frontend` | `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_PROJECT_ID`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_PROJECT_ID` (valores do `frontend/.env.example`) e `VITE_API_URL` = URL da API |
+| GET | `/api/health` | Verifica API e conexão com o PostgreSQL |
+| GET | `/api/state` | Carrega produtos, movimentações e configurações para o front-end |
+| GET, POST | `/api/produtos` | Lista/pesquisa e cadastra produtos |
+| GET, PUT, DELETE | `/api/produtos/:id` | Consulta, edita e exclui produto |
+| GET, POST | `/api/movimentacoes` | Consulta histórico e registra entrada/saída |
+| GET | `/api/dashboard` | Indicadores do estoque |
+| GET, PUT | `/api/config` | Consulta e salva configurações |
+| POST | `/api/reset` | Restaura os dados demonstrativos (**apaga os dados atuais**) |
+| GET | `/api/ia/contexto-estoque` | Fornece contexto de estoque para integração externa |
+| GET | `/api/docs` | Swagger UI |
 
-Depois do primeiro deploy do front, publique a API com a URL dele em `CORS_ORIGIN` e faça um redeploy do front caso `VITE_API_URL` tenha sido definida depois (ela é lida no build).
-No Supabase (Authentication → URL Configuration), adicione a URL do Vercel em *Site URL* e *Redirect URLs*, senão login/recuperação de senha não funcionam.
+Os parâmetros, formatos de entrada e respostas estão descritos no Swagger. `/api/reset` é destrutivo e deve ser usado apenas em ambiente de demonstração.
 
-> O banco é PostgreSQL externo, então os dados **persistem** entre deploys. Para Neon, use a integração do Vercel (Storage → Neon) que já cria a `DATABASE_URL`.
+## Capturas de tela e vídeo
 
-## Estrutura do Repositório
+Guarde as evidências em `docs/evidencias/` e siga o roteiro em [`docs/entregas-aulas-6-8.md`](docs/entregas-aulas-6-8.md). Registre capturas reais do protótipo, telas executando e Swagger; para a Aula 8, grave também o fluxo completo front-end → API → PostgreSQL.
 
-```text
-smartstock/
-├── frontend/      # React + TanStack Start (Flow Compass), conectado à API REST
-├── backend/       # API REST (Node.js + Express) + PostgreSQL + Swagger (+ vercel.json)
-├── automations/   # Fluxo n8n (alerta de estoque crítico)
-├── docs/          # Requisitos, DER, arquitetura, protótipos, briefing do front
-```
+## Deploy
 
-## Protótipo no Figma
-https://www.figma.com/make/asFXRQ6Tuu3bmfPnCVLtwL/SmartStock-Estoque?t=GPva0oZPbJs0yDf0-1
+Consulte o provedor de hospedagem escolhido e configure o front-end e a API com suas variáveis de ambiente. Para demonstrar a integração em produção, o front-end deve apontar para a API publicada, `CORS_ORIGIN` deve permitir a origem do front-end e a API deve ter uma `DATABASE_URL` válida. Links públicos só devem ser adicionados aqui depois de publicados e verificados.

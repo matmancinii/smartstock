@@ -12,12 +12,23 @@ Pequenas e médias empresas sofrem com rupturas de estoque e falhas humanas caus
 - Analistas de compras e operações.
 
 ## 4. Requisitos Funcionais (RF)
-- **RF01:** Autenticação na tela de Login.
-- **RF02:** CRUD completo de produtos.
-- **RF03:** Registro de movimentações de Entrada e Saída.
-- **RF04:** Atualização automática do saldo do produto.
-- **RF05:** Bloqueio de saídas maiores que o saldo disponível.
-- **RF06:** Dashboard com indicadores operacionais e gráfico de 7 dias.
-- **RF07:** Relatórios históricos com exportação e cópia CSV.
-- **RF08:** Alertas automáticos via Webhook (n8n) para estoque mínimo.
-- **RF09:** Consultas inteligentes via Assistente e endpoint de contexto para IA.
+- **RF01:** Disponibilizar autenticação pela tela de Login. O uso real depende da configuração do projeto Supabase no ambiente de execução.
+- **RF02:** Permitir CRUD completo de produtos.
+- **RF03:** Permitir registrar entradas e saídas de estoque.
+- **RF04:** Atualizar o saldo automaticamente após cada movimentação.
+- **RF05:** Recusar saídas maiores que o saldo disponível.
+- **RF06:** Exibir indicadores operacionais no dashboard.
+- **RF07:** Disponibilizar relatórios históricos e exportação/cópia CSV.
+- **RF08:** Enviar alerta via webhook n8n quando o saldo atingir o mínimo, se o webhook estiver configurado.
+- **RF09:** Disponibilizar um endpoint de contexto de estoque para integração com agente externo. A existência do endpoint não significa que um agente de IA esteja conectado.
+
+## 5. Requisitos não funcionais
+- **RNF01:** Separar a interface web, a API REST e o banco relacional.
+- **RNF02:** Trocar dados entre o front-end e a API em JSON sobre HTTP.
+- **RNF03:** Validar entradas e preservar saldo não negativo no serviço e no banco.
+- **RNF04:** Disponibilizar contrato da API em OpenAPI/Swagger.
+- **RNF05:** Não versionar credenciais de banco, autenticação ou serviços externos.
+
+## 6. Escopo demonstrável
+
+O repositório implementa operações de produtos, movimentações, dashboard, configurações, relatórios, API Swagger e modo demonstrativo com `localStorage`. A integração persistente só pode ser demonstrada com PostgreSQL configurado e front-end conectado à API. Autenticação e integrações externas precisam ter as credenciais/serviços do ambiente de entrega configurados para serem comprovadas. Consulte o [roteiro de evidências](entregas-aulas-6-8.md).
