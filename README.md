@@ -18,6 +18,15 @@ Projeto Integrador: sistema de gestão de estoque com interface web, API REST em
 - Perguntas sobre o estoque via rota `/api/ia/perguntar`; responde com dados do banco e pode encaminhar para n8n se `N8N_WEBHOOK_URL` estiver configurada.
 - Documentação OpenAPI/Swagger em `docs/openapi.json`, servida pelo Swagger UI em `/api-docs`.
 
+## Aula 9 — Integração com n8n
+
+- **Workflow n8n para importar:** [`docs/n8n/smartstock-assistente.json`](docs/n8n/smartstock-assistente.json)
+- **Arquitetura final e passos de configuração:** [`docs/aula-9-arquitetura-final.md`](docs/aula-9-arquitetura-final.md)
+- **Capturas reais do fluxo e execução:** salvar em `docs/img/aula-9/` após ativar o workflow no n8n.
+- **Vídeo demonstrativo completo:** gravar após validar integração e adicionar aqui o link compartilhável.
+
+O workflow recebe perguntas, consulta os indicadores da API e retorna uma resposta JSON. Importe o arquivo no n8n, confira a URL da API, ative-o e configure a Production URL do webhook na variável `N8N_WEBHOOK_URL` do serviço da API no Render. O guia acima contém o passo a passo e os exemplos de teste.
+
 ## Tecnologias e estrutura
 
 - Node.js 18+, Express e `pg`.

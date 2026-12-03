@@ -1,0 +1,58 @@
+{
+  "name": "SmartStock - Assistente de Estoque",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "smartstock-assistente",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "a18d5e7c-62bb-4cdb-8627-7b1c584f0041",
+      "name": "Receber pergunta",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "smartstock-assistente"
+    },
+    {
+      "parameters": {
+        "url": "https://smartstock-api-pj41.onrender.com/api/dashboard",
+        "options": { "response": { "response": { "responseFormat": "json" } } }
+      },
+      "id": "c551f3ac-3db8-484a-ae44-f8c314eb5037",
+      "name": "Consultar dashboard",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const d = $input.first().json;\nconst hook = $('Receber pergunta').first().json;\nconst body = hook.body || hook;\nconst pergunta = String(body.pergunta || '').trim();\nconst q = pergunta.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase();\nconst moeda = v => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });\nlet resposta;\nif (!pergunta) resposta = 'Envie uma pergunta sobre o estoque.';\nelse if (/(baixo|minimo|repor|reposicao|acabando|alerta)/.test(q)) {\n  const lista = d.produtos_estoque_baixo || [];\n  resposta = lista.length ? 'Produtos que precisam de reposição: ' + lista.map(p => `${p.nome} (${p.quantidade} em estoque; mínimo ${p.estoque_minimo})`).join('; ') + '.' : 'Nenhum produto está abaixo do estoque mínimo.';\n} else if (/(valor|vale|patrimonio|custa)/.test(q)) resposta = `O estoque tem ${d.total_produtos || 0} produtos e vale ${moeda(d.valor_total)}.`;\nelse if (/(movimenta|historico|recente)/.test(q)) {\n  const lista = d.ultimas_movimentacoes || [];\n  resposta = lista.length ? 'Movimentações recentes: ' + lista.map(m => `${m.tipo === 'ENTRADA' ? 'entrada' : 'saída'} de ${m.quantidade} ${m.produto_nome}`).join('; ') + '.' : 'Ainda não há movimentações registradas.';\n} else resposta = `O estoque possui ${d.total_produtos || 0} produtos, ${d.quantidade_total || 0} unidades e ${ (d.produtos_estoque_baixo || []).length } produtos em alerta. Pergunte também sobre reposição, movimentações recentes ou valor do estoque.`;\nreturn [{ json: { resposta } }];"
+      },
+      "id": "d72e14cf-26e7-4581-a30f-2b0fce30433f",
+      "name": "Montar resposta",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [720, 300]
+    },
+    {
+      "parameters": { "respondWith": "json", "responseBody": "={{ $json }}", "options": { "responseCode": 200 } },
+      "id": "7d241449-80f4-462c-82d3-ea944dad3775",
+      "name": "Responder SmartStock",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [960, 300]
+    }
+  ],
+  "connections": {
+    "Receber pergunta": { "main": [[{ "node": "Consultar dashboard", "type": "main", "index": 0 }]] },
+    "Consultar dashboard": { "main": [[{ "node": "Montar resposta", "type": "main", "index": 0 }]] },
+    "Montar resposta": { "main": [[{ "node": "Responder SmartStock", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "versionId": "c5c98e47-2cf0-4cd0-aed5-646c564c1b37",
+  "meta": { "templateCredsSetupCompleted": true },
+  "tags": []
+}
