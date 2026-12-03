@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: smartstock-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api-docs
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_HOST
+        fromDatabase:
+          name: smartstock-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: smartstock-db
+          property: port
+      - key: DB_USER
+        fromDatabase:
+          name: smartstock-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: smartstock-db
+          property: password
+      - key: DB_NAME
+        fromDatabase:
+          name: smartstock-db
+          property: database
+
+databases:
+  - name: smartstock-db
+    databaseName: smartstock
+    user: smartstock_user
+    plan: free

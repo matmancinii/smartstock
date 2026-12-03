@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartStock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0f;--pn:#14151c;--p2:#1b1c26;--bd:#262733;--tx:#f3f3f7;--mu:#9b9cae;--pu:#6d3ff2;--pl:#a78bfa;--li:#d9f23c;--gr:#4ade80;--rd:#f87171}
+[data-t=light]{--bg:#f3f3f8;--pn:#fff;--p2:#efeff6;--bd:#dcdce8;--tx:#14151c;--mu:#62637a;--pl:#5b2fd6;--li:#8a9a00;--gr:#16a34a;--rd:#dc2626}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "DM Sans",system-ui,"Segoe UI",sans-serif}
+h1{font-size:2rem;font-weight:700;margin:6px 0 4px;letter-spacing:-.02em}h2{font-size:1.05rem;margin:0 0 2px}p{margin:0}.mu{color:var(--mu)}.hide{display:none!important}
+svg{flex:none}button{font:inherit;color:inherit;cursor:pointer}
+.lg{display:flex;align-items:center;gap:10px;font-size:1.45rem;font-weight:700;letter-spacing:-.03em}.lg i{width:36px;height:36px;border-radius:10px;background:var(--pu);display:grid;place-items:center;color:#fff}
+#login{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:26px;padding:20px}
+#fLogin{background:var(--pn);border:1px solid var(--bd);border-radius:16px;padding:32px;width:min(440px,92vw);display:grid;gap:16px}
+.eb{font-size:.72rem;letter-spacing:.2em;color:var(--pl);font-weight:600}
+label{display:grid;gap:6px;font-size:.9rem;font-weight:500}
+input,select,textarea{background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:11px 13px;font:inherit;width:100%}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--pu);outline-offset:1px}
+.btn{background:var(--pu);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:600;display:inline-flex;gap:8px;align-items:center;justify-content:center}.btn:hover{filter:brightness(1.12)}
+.btn.g{background:transparent;border:1px solid var(--bd);color:var(--tx)}.btn.g:hover{background:var(--p2)}.btn.d{background:transparent;border:1px solid var(--bd);color:var(--rd)}.btn.s{padding:6px 12px;font-size:.85rem}
+.pw{position:relative}.pw button{position:absolute;right:8px;top:7px;background:none;border:0;color:var(--pl);font-size:.85rem;padding:6px}
+#app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+aside{border-right:1px solid var(--bd);padding:20px 12px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.ws{display:flex;gap:10px;align-items:center;border:1px solid var(--bd);background:var(--p2);border-radius:12px;padding:10px;margin:14px 0 8px}
+.av{width:34px;height:34px;border-radius:10px;background:#3b2a78;color:var(--pl);display:grid;place-items:center;font-weight:700;font-size:.8rem;flex:none}.ws b{display:block;font-size:.88rem;line-height:1.2}.ws small{color:var(--mu);font-size:.75rem}
+.sec{font-size:.7rem;letter-spacing:.14em;color:var(--mu);padding:10px 10px 4px}
+.nv{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:10px;color:var(--mu);cursor:pointer;border:0;background:none;text-align:left;width:100%}
+.nv:hover{background:var(--p2);color:var(--tx)}.nv.on{background:var(--pu);color:#fff}.nv em{margin-left:auto;font-style:normal;font-size:.75rem;background:var(--p2);color:var(--tx);padding:1px 8px;border-radius:6px}
+.promo{border:1px solid var(--bd);border-radius:12px;padding:16px;margin:auto 0 8px;font-size:.8rem;color:var(--mu)}.promo b{display:block;color:var(--tx);font-size:.95rem;margin:8px 0 4px}
+.me{display:flex;gap:10px;align-items:center;border-top:1px solid var(--bd);padding-top:12px}.me b{display:block;font-size:.85rem;line-height:1.2}
+.top{display:flex;align-items:center;gap:14px;padding:16px 32px;border-bottom:1px solid var(--bd)}.top .sp{flex:1}
+.pill{border:1px solid var(--bd);border-radius:99px;padding:5px 14px;font-size:.8rem;display:flex;gap:8px;align-items:center}.pill i{width:7px;height:7px;border-radius:50%;background:var(--gr)}.pill.off i{background:var(--rd)}
+.bell{position:relative;width:42px;height:42px;border-radius:12px;border:1px solid var(--bd);background:none;display:grid;place-items:center}.bell i{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--li)}
+main{padding:28px 32px 40px;max-width:1240px}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.kp{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-bottom:18px}
+.cd{background:var(--pn);border:1px solid var(--bd);border-radius:16px}.kp .cd{padding:20px}
+.kp .t{display:flex;justify-content:space-between;align-items:center;color:var(--mu)}.ib{width:38px;height:38px;border-radius:10px;background:#2a1f5a;color:var(--pl);display:grid;place-items:center}[data-t=light] .ib{background:#e9e3ff}.ib.w{background:#33380f;color:var(--li)}[data-t=light] .ib.w{background:#f1f5c4}
+.kp strong{display:block;font-size:2rem;margin:10px 0 4px;letter-spacing:-.02em}.kp small{color:var(--mu)}
+.dg{display:grid;gap:16px;grid-template-columns:1.8fr 1fr}.ph{padding:20px 20px 0;display:flex;justify-content:space-between;gap:10px}
+.lgd{display:flex;gap:16px;font-size:.82rem;color:var(--mu)}.lgd span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--pl)}.lgd span+span:before{background:var(--li)}
+.plot{position:relative;height:210px;margin:26px 20px 0 56px}.gl{position:absolute;left:0;right:0;border-top:1px dashed var(--bd)}.gl span{position:absolute;left:-36px;top:-10px;font-size:.78rem;color:var(--mu)}
+.cols{position:absolute;inset:0;display:flex}.col{flex:1;display:flex;gap:4px;align-items:flex-end;justify-content:center}.col i{width:16px;border-radius:5px 5px 0 0;min-height:3px}.bi{background:var(--pl)}.bs{background:var(--li)}
+.lb{display:flex;margin:8px 20px 0 56px;font-size:.78rem;color:var(--mu)}.lb span{flex:1;text-align:center}
+.ft{border-top:1px solid var(--bd);margin-top:18px;padding:14px 20px;display:flex;gap:26px;font-size:.88rem;color:var(--mu)}.ft b{color:var(--tx)}
+.al{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-top:1px solid var(--bd)}.al>div{display:flex;gap:12px;align-items:center}.al .n{text-align:right;color:var(--li);font-weight:700;font-size:1.1rem;line-height:1.1}.al small{color:var(--mu);display:block;font-weight:400;font-size:.78rem}
+.lk{display:block;width:100%;background:none;border:0;border-top:1px solid var(--bd);padding:16px;color:var(--pl);font-weight:500}
+.tabs{display:flex;gap:6px}.tab{background:none;border:0;border-radius:10px;padding:10px 16px;color:var(--mu)}.tab.on{background:#2a1f5a;color:var(--pl)}[data-t=light] .tab.on{background:#e9e3ff}.tab em{font-style:normal;background:var(--p2);color:var(--tx);border-radius:6px;padding:0 7px;margin-left:6px;font-size:.78rem}
+.tb{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;padding:18px 20px}.tb .f{display:flex;gap:10px;flex-wrap:wrap}.tb input,.tb select{width:210px}
+.tw{overflow-x:auto;border-top:1px solid var(--bd)}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:14px 20px;white-space:nowrap}th{font-size:.82rem;color:var(--mu);font-weight:500}tr+tr td{border-top:1px solid var(--bd)}
+.pr{display:flex;gap:12px;align-items:center}.pr .ib{background:var(--p2);color:var(--mu)}.pr small{display:block;color:var(--mu);max-width:260px;overflow:hidden;text-overflow:ellipsis}.pr b{font-weight:600}
+.bd{display:inline-flex;gap:6px;align-items:center;border-radius:6px;padding:2px 10px;font-size:.8rem;font-weight:500}.bd:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.ok{background:#4ade8022;color:var(--gr)}.lo{background:#d9f23c22;color:var(--li)}.zr{background:#f8717122;color:var(--rd)}.en{background:#4ade8022;color:var(--gr)}.sa{background:#a78bfa22;color:var(--pl)}.en:before,.sa:before{display:none}
+.pg{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:14px 20px;border-top:1px solid var(--bd);color:var(--mu);font-size:.88rem}.pg div{display:flex;gap:8px}
+.emp{padding:34px;text-align:center;color:var(--mu)}
+dialog{border:1px solid var(--bd);border-radius:16px;padding:26px;width:min(480px,94vw);background:var(--pn);color:var(--tx)}dialog::backdrop{background:#000a}
+dialog form{display:grid;gap:14px}.r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fm{padding:22px;display:grid;gap:16px;max-width:760px}.sw{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:16px;border-top:1px solid var(--bd)}
+.sw input{appearance:none;width:44px;height:24px;border-radius:99px;background:var(--p2);border:1px solid var(--bd);position:relative;cursor:pointer;padding:0;flex:none}.sw input:before{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.15s}.sw input:checked{background:var(--pu)}.sw input:checked:before{left:22px}
+#chat{height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:20px}.m{padding:10px 14px;border-radius:14px;max-width:78%;background:var(--p2)}.m.u{align-self:flex-end;background:var(--pu);color:#fff}
+.ch{display:flex;gap:8px;flex-wrap:wrap;padding:16px 20px 0}.cf{display:flex;gap:10px;padding:14px 20px 20px}
+#toast{position:fixed;bottom:22px;right:22px;background:var(--pn);border:1px solid var(--bd);border-left:4px solid var(--pu);padding:12px 18px;border-radius:10px;z-index:99;box-shadow:0 10px 30px #0006}#toast.e{border-left-color:var(--rd)}
+@media(max-width:960px){#app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;padding:10px}.ws,.promo,.sec,.me,aside .lg{display:none}.dg{grid-template-columns:1fr}main,.top{padding-left:16px;padding-right:16px}.nv{width:auto;padding:8px 12px}}
+@media print{aside,.top,.noprint{display:none!important}#app{display:block}body{background:#fff;color:#000}.cd{border-color:#ccc}}
+</style></head><body>
+<section id="login"><div class="lg"><i data-i="box"></i>smartstock.</div>
+<form id="fLogin"><div><span class="eb">TUDO SOB CONTROLE</span><h1 style="font-size:1.9rem;margin-top:12px">Bem-vindo de volta.</h1><p class="mu">Acesse seu espaço de gestão de estoque.</p></div>
+<label>E-mail<input id="lEmail" type="email" value="admin@smartstock.com" required></label>
+<label>Senha<div class="pw"><input id="lSenha" type="password" value="123456" required><button type="button" id="ver">Mostrar</button></div></label>
+<button class="btn">Acessar SmartStock</button><p class="mu" style="font-size:.8rem;text-align:center">Acesso de demonstração: admin@smartstock.com e senha 123456.</p></form></section>
+
+<div id="app" class="hide"><aside>
+<div class="lg"><i data-i="box"></i>smartstock.</div>
+<div class="ws"><span class="av" id="wsA">AC</span><div><b id="wsN">Minha empresa</b><small>Espaço de trabalho</small></div></div>
+<span class="sec">PRINCIPAL</span>
+<button class="nv" data-p="dashboard" data-i="grid">Dashboard</button>
+<button class="nv" data-p="produtos" data-i="box">Produtos<em id="bP">0</em></button>
+<button class="nv" data-p="movimentacoes" data-i="swap">Movimentações</button>
+<button class="nv" data-p="relatorios" data-i="chart">Relatórios</button>
+<button class="nv" data-p="ia" data-i="spark">Assistente IA</button>
+<button class="nv" data-p="config" data-i="gear">Configurações</button>
+<div class="promo"><span class="ib" style="width:30px;height:30px" data-i="spark"></span><b>Seu estoque, mais inteligente.</b>Organize produtos e acompanhe cada movimentação em um só lugar.</div>
+<button class="nv" id="sair" data-i="out">Sair da conta</button>
+<div class="me"><span class="av" id="uA">AD</span><div><b id="uN">Administrador</b><small class="mu">Administrador</small></div></div></aside>
+<div><header class="top"><span class="mu">Workspace &nbsp;/&nbsp; <span style="color:var(--tx)" id="bc">Dashboard</span></span><span class="sp"></span>
+<span class="pill" id="api"><i></i><span>API conectada</span></span><button class="bell" id="bell" title="Alertas de estoque"><span data-i="bell"></span><i id="dot" class="hide"></i></button></header>
+<main id="view"></main></div></div>
+
+<dialog id="dlgP"><form id="fProd"><h2 id="dT">Cadastrar produto</h2><input type="hidden" id="pId">
+<label>Nome<input id="pNome" required></label>
+<div class="r2"><label>Categoria<input id="pCat" list="cats" placeholder="Geral"></label><label>Preço (R$)<input id="pPreco" type="number" step="0.01" min="0" value="0"></label></div>
+<div class="r2"><label>Quantidade inicial<input id="pQtd" type="number" min="0" value="0"></label><label>Estoque mínimo<input id="pMin" type="number" min="0" value="0"></label></div>
+<label>Descrição<textarea id="pDesc" rows="2"></textarea></label>
+<div class="r2"><button type="button" class="btn g" data-fecha>Cancelar</button><button class="btn">Salvar produto</button></div></form></dialog>
+<dialog id="dlgM"><form id="fMov"><h2>Nova movimentação</h2>
+<label>Produto<select id="mP" required></select></label>
+<div class="r2"><label>Tipo<select id="mT"><option value="ENTRADA">Entrada</option><option value="SAIDA">Saída</option></select></label><label>Quantidade<input id="mQ" type="number" min="1" value="1" required></label></div>
+<label>Observação<input id="mO" placeholder="Opcional"></label>
+<div class="r2"><button type="button" class="btn g" data-fecha>Cancelar</button><button class="btn">Registrar</button></div></form></dialog>
+<datalist id="cats"></datalist><div id="toast" class="hide"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const brl=v=>Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),pad=n=>String(n).padStart(2,'0');
+const dt=d=>new Date(d).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).replace(',',',');
+const I={grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+box:'<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>',swap:'<path d="M4 8h14l-3-3M20 16H6l3 3"/>',chart:'<path d="M5 20V10M12 20V4M19 20v-7"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',spark:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+out:'<path d="M9 4H5a2 2 0 00-2 2v12a2 2 0 002 2h4M16 17l5-5-5-5M21 12H9"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',plus:'<path d="M12 5v14M5 12h14"/>',
+bell:'<path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 004 0"/>',warn:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',wallet:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/>',
+down:'<path d="M7 7l10 10M17 9v8H9"/>',up:'<path d="M7 17L17 7M9 7h8v8"/>'};
+const ico=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
+$$('[data-i]').forEach(e=>e.insertAdjacentHTML('afterbegin',ico(e.dataset.i)+(e.classList.contains('nv')?'':'')));
+async function api(p,o={}){const r=await fetch('/api'+p,{method:o.method||'GET',headers:{'Content-Type':'application/json'},body:o.body?JSON.stringify(o.body):undefined});
+ if(r.status===204)return null;const j=await r.json().catch(()=>({erro:'Resposta inválida'}));if(!r.ok)throw new Error(j.erro||'Erro');return j}
+let tt;function toast(m,e){const t=$('#toast');t.textContent=m;t.className=e?'e':'';clearTimeout(tt);tt=setTimeout(()=>t.className='hide',3400)}
+const guard=fn=>async(...a)=>{try{await fn(...a)}catch(e){toast(e.message,1)}};
+const cfg=()=>({empresa:'Minha empresa',email:'',cnpj:'',moeda:'Real brasileiro (BRL)',alertas:true,resumo:false,...JSON.parse(localStorage.cfg||'{}')});
+document.documentElement.dataset.t=localStorage.tema||'dark';
+let cur='dashboard',D=null,st={page:1,q:'',cat:'',baixo:false};
+const TIT={dashboard:'Dashboard',produtos:'Produtos',movimentacoes:'Movimentações',relatorios:'Relatórios',ia:'Assistente IA',config:'Configurações'};
+
+$('#ver').onclick=()=>{const i=$('#lSenha'),h=i.type==='password';i.type=h?'text':'password';$('#ver').textContent=h?'Ocultar':'Mostrar'};
+$('#fLogin').onsubmit=guard(async e=>{e.preventDefault();const u=await api('/auth/login',{method:'POST',body:{email:$('#lEmail').value,senha:$('#lSenha').value}});sessionStorage.u=JSON.stringify(u);entrar(true)});
+$('#sair').onclick=()=>{sessionStorage.removeItem('u');$('#app').classList.add('hide');$('#login').classList.remove('hide')};
+function ini(n){return n.split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase()}
+function perfil(){const c=cfg(),u=JSON.parse(sessionStorage.u||'{}');$('#wsN').textContent=c.empresa;$('#wsA').textContent=ini(c.empresa)||'SS';$('#uN').textContent=u.nome||'Administrador';$('#uA').textContent=ini(u.nome||'Administrador')}
+async function entrar(novo){$('#login').classList.add('hide');$('#app').classList.remove('hide');perfil();await ir(location.hash.slice(1)||'dashboard');
+ if(novo&&cfg().resumo&&D)toast(`Resumo: ${D.produtos_estoque_baixo.length} produto(s) com estoque baixo.`)}
+$$('.nv[data-p]').forEach(a=>a.onclick=()=>ir(a.dataset.p));
+$('#bell').onclick=()=>{st.baixo=true;st.page=1;ir('produtos')};
+async function contagens(){try{D=await api('/dashboard');$('#bP').textContent=D.total_produtos;$('#dot').classList.toggle('hide',!(cfg().alertas&&D.produtos_estoque_baixo.length));
+ $('#api').classList.remove('off');$('#api span').textContent='API conectada'}catch{$('#api').classList.add('off');$('#api span').textContent='API indisponível'}return D}
+async function ir(p){if(!TIT[p])p='dashboard';cur=p;location.hash=p;$('#bc').textContent=TIT[p];$$('.nv[data-p]').forEach(a=>a.classList.toggle('on',a.dataset.p===p));
+ try{await({dashboard,produtos,movimentacoes,relatorios,ia,config}[p])()}catch(e){toast(e.message,1)}contagens()}
+const cab=(t,s,btn='')=>`<div class="hd"><div><span class="eb">SEU ESTOQUE EM TEMPO REAL</span><h1>${t}</h1><p class="mu">${s}</p></div>${btn}</div>`;
+const btnMov=`<button class="btn" id="nm">${ico('plus')}Nova movimentação</button>`;
+
+async function dashboard(){const d=await api('/dashboard'),f=d.fluxo,mx=Math.max(5,...f.flatMap(x=>[x.entradas,x.saidas])),u=JSON.parse(sessionStorage.u||'{}');
+$('#view').innerHTML=cab('Dashboard',`Olá, ${esc((u.nome||'Administrador').split(' ')[0])}. Aqui está o resumo do seu estoque hoje.`,btnMov)+`
+<div class="kp"><div class="cd"><div class="t">Total de produtos<span class="ib">${ico('box')}</span></div><strong>${pad(d.total_produtos)}</strong><small>${d.quantidade_total} unidades em estoque</small></div>
+<div class="cd"><div class="t">Valor em estoque<span class="ib">${ico('wallet')}</span></div><strong>${brl(d.valor_total)}</strong><small>Valor estimado do inventário</small></div>
+<div class="cd"><div class="t">Estoque baixo<span class="ib w">${ico('warn')}</span></div><strong>${pad(d.produtos_estoque_baixo.length)}</strong><small style="color:var(--li)">● Produtos precisam de atenção</small></div>
+<div class="cd"><div class="t">Movimentações<span class="ib">${ico('swap')}</span></div><strong>${pad(d.total_movimentacoes)}</strong><small>${d.unidades_movimentadas} unidades movimentadas</small></div></div>
+<div class="dg"><div class="cd"><div class="ph"><div><h2>Fluxo de estoque</h2><p class="mu">Entradas e saídas dos últimos 7 dias</p></div><div class="lgd"><span>Entradas</span><span>Saídas</span></div></div>
+<div class="plot">${[1,.75,.5,.25,0].map(t=>`<div class="gl" style="bottom:${t*100}%"><span>${Math.round(mx*t)}</span></div>`).join('')}
+<div class="cols">${f.map(x=>`<div class="col"><i class="bi" style="height:${x.entradas/mx*100}%"></i><i class="bs" style="height:${x.saidas/mx*100}%"></i></div>`).join('')}</div></div>
+<div class="lb">${f.map(x=>`<span>${x.dia}</span>`).join('')}</div>
+<div class="ft"><span>Entradas <b>${f.reduce((a,x)=>a+x.entradas,0)} un.</b></span><span>Saídas <b>${f.reduce((a,x)=>a+x.saidas,0)} un.</b></span></div></div>
+<div class="cd"><div class="ph" style="padding-bottom:16px"><div><h2>Atenção ao estoque</h2><p class="mu">Produtos abaixo do nível ideal</p></div><span class="bd lo">${d.produtos_estoque_baixo.length} alertas</span></div>
+${d.produtos_estoque_baixo.slice(0,4).map(p=>`<div class="al"><div><span class="ib" style="background:var(--p2);color:var(--mu)">${ico('box')}</span><div><b>${esc(p.nome)}</b><small>Mínimo: ${p.estoque_minimo} unidades</small></div></div><div class="n">${pad(p.quantidade)}<small>unidades</small></div></div>`).join('')||'<div class="emp">Tudo acima do mínimo.</div>'}
+<button class="lk" id="vb">Ver produtos com estoque baixo ›</button></div></div>
+<div class="cd" style="margin-top:16px"><div class="ph" style="padding-bottom:16px"><div><h2>Últimas movimentações</h2><p class="mu">As 6 mais recentes</p></div></div>${tabMov(d.ultimas_movimentacoes)}</div>`;
+$('#nm').onclick=guard(()=>novaMov());$('#vb').onclick=()=>{st.baixo=true;st.page=1;ir('produtos')}}
+
+function tabMov(l){return l.length?`<div class="tw"><table><tr><th>Produto</th><th>Tipo</th><th>Quantidade</th><th>Data e hora</th><th>Observação</th></tr>${l.map(m=>`<tr><td><b>${esc(m.produto_nome)}</b></td><td><span class="bd ${m.tipo==='ENTRADA'?'en':'sa'}">${ico(m.tipo==='ENTRADA'?'down':'up',13)}&nbsp;${m.tipo==='ENTRADA'?'Entrada':'Saída'}</span></td><td>${m.tipo==='ENTRADA'?'+':'−'}${m.quantidade} un.</td><td>${dt(m.data)}</td><td class="mu">${esc(m.observacao||'—')}</td></tr>`).join('')}</table></div>`:'<div class="emp">Nenhuma movimentação encontrada.</div>'}
+
+async function produtos(){const [cats,d]=await Promise.all([api('/produtos/categorias'),api('/dashboard')]);D=d;$('#cats').innerHTML=cats.map(c=>`<option value="${esc(c)}">`).join('');
+$('#view').innerHTML=cab('Gestão de produtos','Organize seu catálogo e mantenha seu estoque em dia.',`<button class="btn" id="novo">${ico('plus')}Cadastrar produto</button>`)+`<div class="cd"><div class="tb"><div class="tabs">
+<button class="tab ${st.baixo?'':'on'}" data-b="">Todas<em>${d.total_produtos}</em></button><button class="tab ${st.baixo?'on':''}" data-b="1">Estoque baixo<em>${d.produtos_estoque_baixo.length}</em></button></div>
+<div class="f"><input id="q" value="${esc(st.q)}" placeholder="Pesquisar produto..."><select id="fc"><option value="">Todas as categorias</option>${cats.map(c=>`<option ${c===st.cat?'selected':''}>${esc(c)}</option>`).join('')}</select></div></div><div id="lista"></div></div>`;
+$$('.tab').forEach(b=>b.onclick=()=>{st.baixo=!!b.dataset.b;st.page=1;produtos()});
+$('#q').oninput=()=>{st.q=$('#q').value;st.page=1;clearTimeout(window.dbn);window.dbn=setTimeout(guard(lista),250)};
+$('#fc').onchange=()=>{st.cat=$('#fc').value;st.page=1;guard(lista)()};$('#novo').onclick=()=>abrir();await lista()}
+const sit=p=>p.quantidade===0?'<span class="bd zr">Sem estoque</span>':p.quantidade<=p.estoque_minimo?'<span class="bd lo">Estoque baixo</span>':'<span class="bd ok">Em estoque</span>';
+async function lista(){const r=await api(`/produtos?q=${encodeURIComponent(st.q)}&categoria=${encodeURIComponent(st.cat)}&baixo=${st.baixo?'sim':''}&page=${st.page}&limit=8`);
+$('#lista').innerHTML=(r.data.length?`<div class="tw"><table><tr><th>Produto</th><th>Categoria</th><th>Quantidade</th><th>Preço unitário</th><th>Situação</th><th></th></tr>${r.data.map(p=>`<tr><td><div class="pr"><span class="ib">${ico('box')}</span><div><b>${esc(p.nome)}</b><small>${esc(p.descricao||'Sem descrição')}</small></div></div></td><td>${esc(p.categoria)}</td><td>${p.quantidade} un.</td><td>${brl(p.preco)}</td><td>${sit(p)}</td>
+<td style="text-align:right"><button class="btn g s" data-e="${p.id}">Editar</button> <button class="btn d s" data-x="${p.id}">Excluir</button></td></tr>`).join('')}</table></div>`:'<div class="emp">Nenhum produto encontrado. Ajuste a busca ou cadastre um novo.</div>')+
+`<div class="pg"><span>${r.total} produtos · página ${r.page} de ${r.pages}</span><div><button class="btn g s" id="pv" ${r.page<=1?'disabled':''}>Anterior</button><button class="btn g s" id="nx" ${r.page>=r.pages?'disabled':''}>Próxima</button></div></div>`;
+$('#pv').onclick=()=>{st.page--;guard(lista)()};$('#nx').onclick=()=>{st.page++;guard(lista)()};
+$$('[data-e]').forEach(b=>b.onclick=guard(async()=>abrir(await api('/produtos/'+b.dataset.e))));
+$$('[data-x]').forEach(b=>b.onclick=guard(async()=>{if(!confirm('Excluir este produto e o histórico dele?'))return;await api('/produtos/'+b.dataset.x,{method:'DELETE'});toast('Produto excluído');await produtos();contagens()}))}
+function abrir(p){$('#dT').textContent=p?'Editar produto':'Cadastrar produto';$('#pId').value=p?p.id:'';$('#pNome').value=p?.nome||'';$('#pCat').value=p?.categoria||'';$('#pPreco').value=p?.preco??0;
+$('#pQtd').value=p?.quantidade??0;$('#pQtd').disabled=!!p;$('#pMin').value=p?.estoque_minimo??0;$('#pDesc').value=p?.descricao||'';$('#dlgP').showModal()}
+$$('[data-fecha]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('#fProd').onsubmit=guard(async e=>{e.preventDefault();const id=$('#pId').value,b={nome:$('#pNome').value,categoria:$('#pCat').value,preco:$('#pPreco').value,estoque_minimo:$('#pMin').value,descricao:$('#pDesc').value};
+ if(!id)b.quantidade=$('#pQtd').value;await api('/produtos'+(id?'/'+id:''),{method:id?'PUT':'POST',body:b});$('#dlgP').close();toast(id?'Produto atualizado':'Produto cadastrado');await ir(cur)});
+
+async function novaMov(){const ps=(await api('/produtos?limit=200')).data;if(!ps.length)return toast('Cadastre um produto antes de movimentar.',1);
+$('#mP').innerHTML=ps.map(p=>`<option value="${p.id}">${esc(p.nome)} (${p.quantidade} un.)</option>`).join('');$('#mQ').value=1;$('#mO').value='';$('#dlgM').showModal()}
+$('#fMov').onsubmit=guard(async e=>{e.preventDefault();const r=await api('/movimentacoes',{method:'POST',body:{produto_id:$('#mP').value,tipo:$('#mT').value,quantidade:$('#mQ').value,observacao:$('#mO').value}});
+ $('#dlgM').close();toast('Movimentação registrada. Saldo atual: '+r.saldo_atual+' un.');await ir(cur)});
+
+let mv={tipo:'',q:''};
+async function movimentacoes(){const todas=await api('/movimentacoes?limit=200');
+$('#view').innerHTML=cab('Movimentações de estoque','Acompanhe cada entrada e saída do seu estoque.',btnMov)+`<div class="cd"><div class="tb"><div class="tabs">
+${[['','Todas'],['ENTRADA','Entrada'],['SAIDA','Saída']].map(([v,n])=>`<button class="tab ${mv.tipo===v?'on':''}" data-t="${v}">${n}${v===''?`<em>${todas.length}</em>`:''}</button>`).join('')}</div>
+<div class="f"><input id="mq" value="${esc(mv.q)}" placeholder="Pesquisar produto..."></div></div><div id="hist"></div></div>`;
+const pinta=()=>{$('#hist').innerHTML=tabMov(todas.filter(m=>(!mv.tipo||m.tipo===mv.tipo)&&m.produto_nome.toLowerCase().includes(mv.q.toLowerCase())))};
+$$('.tab').forEach(b=>b.onclick=()=>{mv.tipo=b.dataset.t;$$('.tab').forEach(x=>x.classList.toggle('on',x===b));pinta()});$('#mq').oninput=()=>{mv.q=$('#mq').value;pinta()};
+$('#nm').onclick=guard(()=>novaMov());pinta()}
+
+let rel=[];async function relatorios(){rel=await api('/relatorios/resumo');
+$('#view').innerHTML=cab('Relatórios','Resumo do estoque por categoria.',`<div class="noprint" style="display:flex;gap:10px"><button class="btn" id="csv">Exportar CSV</button><button class="btn g" id="imp">Imprimir</button></div>`)+`<div class="cd">
+${rel.length?`<div class="tw" style="border:0"><table><tr><th>Categoria</th><th>Produtos</th><th>Unidades</th><th>Valor em estoque</th><th>Em alerta</th></tr>${rel.map(r=>`<tr><td><b>${esc(r.categoria)}</b></td><td>${r.produtos}</td><td>${r.quantidade}</td><td>${brl(r.valor)}</td><td>${r.em_alerta?`<span class="bd lo">${r.em_alerta}</span>`:'—'}</td></tr>`).join('')}</table></div>`:'<div class="emp">Sem dados para o relatório.</div>'}</div>`;
+$('#imp').onclick=()=>print();$('#csv').onclick=()=>{const l=[['Categoria','Produtos','Unidades','Valor','Em alerta'],...rel.map(r=>[r.categoria,r.produtos,r.quantidade,r.valor.toFixed(2),r.em_alerta])];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+l.map(x=>x.map(v=>`"${v}"`).join(';')).join('\n')],{type:'text/csv'}));a.download='relatorio-estoque.csv';a.click();toast('CSV exportado')}}
+
+function ia(){const sug=['Quais produtos estão com estoque baixo?','Qual o valor do estoque?','Quais as últimas movimentações?','Quantos produtos temos?'];
+$('#view').innerHTML=cab('Assistente IA','Pergunte sobre o estoque em linguagem natural.')+`<div class="cd"><div class="ch">${sug.map(s=>`<button class="btn g s">${s}</button>`).join('')}</div>
+<div id="chat"><div class="m">Olá! Posso responder sobre estoque baixo, valor total, movimentações ou o saldo de um produto.</div></div><form id="fi" class="cf"><input id="iq" placeholder="Digite sua pergunta" required><button class="btn">Perguntar</button></form></div>`;
+const add=(t,c='')=>{const d=document.createElement('div');d.className='m '+c;d.textContent=t;$('#chat').append(d);$('#chat').scrollTop=1e5};
+const send=async q=>{add(q,'u');try{add((await api('/ia/perguntar',{method:'POST',body:{pergunta:q}})).resposta)}catch(e){add(e.message)}};
+$('#fi').onsubmit=e=>{e.preventDefault();const q=$('#iq').value;$('#iq').value='';send(q)};$$('.ch button').forEach(b=>b.onclick=()=>send(b.textContent))}
+
+function config(){const c=cfg(),on=D?'online':'indisponível';
+$('#view').innerHTML=cab('Configurações','Personalize seu espaço de trabalho e suas preferências.')+`<div class="cd fm"><div><h2>Dados da empresa</h2><p class="mu">Informações do seu espaço de trabalho.</p></div>
+<div class="r2"><label>Nome da empresa<input id="cE" value="${esc(c.empresa)}"></label><label>E-mail de contato<input id="cM" type="email" value="${esc(c.email)}" placeholder="contato@empresa.com.br"></label></div>
+<div class="r2"><label>CNPJ<input id="cC" value="${esc(c.cnpj)}" placeholder="00.000.000/0001-00"></label><label>Moeda<input value="${esc(c.moeda)}" disabled></label></div></div>
+<div class="cd fm" style="margin-top:16px"><div><h2>Preferências de funcionamento</h2><p class="mu">Personalize como o sistema se comporta neste navegador.</p></div>
+<div class="sw"><div><b>Alertas de estoque baixo</b><p class="mu">Mostrar o aviso no sino quando houver produtos no mínimo.</p></div><input type="checkbox" id="cA" ${c.alertas?'checked':''}></div>
+<div class="sw"><div><b>Resumo ao acessar</b><p class="mu">Exibir um resumo dos alertas assim que você entrar.</p></div><input type="checkbox" id="cR" ${c.resumo?'checked':''}></div>
+<div class="sw"><div><b>Tema</b><p class="mu">Alterna entre escuro e claro.</p></div><select id="cT" style="width:140px"><option value="dark">Escuro</option><option value="light">Claro</option></select></div>
+<div class="sw"><div><b>Status da API</b><p class="mu">Conexão com o servidor e o banco.</p></div><span class="bd ${D?'ok':'zr'}">${on}</span></div></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;max-width:760px;gap:12px;flex-wrap:wrap"><span class="mu" style="font-size:.85rem">Preferências armazenadas somente neste navegador.</span><button class="btn" id="sv">Salvar alterações</button></div>`;
+$('#cT').value=document.documentElement.dataset.t;$('#cT').onchange=()=>{document.documentElement.dataset.t=$('#cT').value;localStorage.tema=$('#cT').value};
+$('#sv').onclick=()=>{localStorage.cfg=JSON.stringify({empresa:$('#cE').value||'Minha empresa',email:$('#cM').value,cnpj:$('#cC').value,moeda:c.moeda,alertas:$('#cA').checked,resumo:$('#cR').checked});perfil();contagens();toast('Alterações salvas')}}
+if(sessionStorage.u)entrar();
+</script></body></html>

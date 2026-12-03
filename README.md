@@ -1,61 +1,77 @@
-# SmartStock — Sistema Inteligente de Gestão de Estoque
+# SmartStock — Gestão de Estoque
 
-Plataforma web full-stack desenvolvida, integrando Front-end dark-mode moderno, API REST em Node.js + Express, Banco de Dados PostgreSQL, automação com n8n e Assistente Inteligente.
+Projeto Integrador: sistema de gestão de estoque com interface web, API REST em Node.js/Express e banco PostgreSQL.
 
-## Funcionalidades da API
+## Links
 
-- **Produtos**: cadastrar, listar, atualizar, excluir e pesquisar (`GET /api/produtos?busca=&categoria=&status=&ordenar=&ordem=`). Campos: nome, categoria, descrição, quantidade, estoque mínimo, preço e data de cadastro.
-- **Movimentações**: registrar entrada/saída (atualiza o saldo automaticamente e bloqueia saída maior que o estoque), histórico filtrável por produto, tipo e período (`GET /api/movimentacoes`). Campo opcional de observação.
-- **Dashboard**: `GET /api/dashboard` (total de produtos, quantidade em estoque, estoque baixo, últimas movimentações).
-- **Swagger**: documentação interativa de todas as rotas em **`/api/docs`** (JSON OpenAPI em `/api/docs.json`).
-- **Erros**: respostas JSON `{ "erro": "mensagem" }` com status HTTP adequados (400, 404, 409, 500).
-- Arquitetura em camadas: `routes → controllers → services → PostgreSQL` (`backend/src`).
+- **Protótipo Figma:** https://www.figma.com/make/asFXRQ6Tuu3bmfPnCVLtwL/SmartStock-Estoque?t=GPva0oZPbJs0yDf0-1
+- **Repositório GitHub:** https://github.com/matmancinii/smartstock
+- **Swagger local:** http://localhost:3000/api-docs
+- **Swagger publicado:** depois do deploy, use `https://<dominio-da-api>/api-docs`.
 
-## Como Executar (local)
+## Funcionalidades encontradas no código
 
-Pré-requisitos: Node 18+ e um PostgreSQL (local, [Neon](https://neon.tech) ou [Supabase](https://supabase.com), ambos com plano gratuito).
+- Login demonstrativo (`admin@smartstock.com` / `123456`); não é autenticação segura para produção.
+- CRUD, pesquisa, filtros, categorias e paginação de produtos.
+- Movimentações de entrada e saída com atualização do saldo e histórico.
+- Dashboard e relatório resumido por categoria.
+- Perguntas sobre o estoque via rota `/api/ia/perguntar`; responde com dados do banco e pode encaminhar para n8n se `N8N_WEBHOOK_URL` estiver configurada.
+- Documentação OpenAPI/Swagger em `docs/openapi.json`, servida pelo Swagger UI em `/api-docs`.
 
-```bash
-# 1. API
-cd backend
-cp .env.example .env          # preencha DATABASE_URL
-npm install
-npm start                     # http://localhost:3000  (Swagger em /api/docs)
-# As tabelas e os dados demonstrativos são criados sozinhos na 1ª execução.
-# Opcional: npm run db:init | npm run db:reset | npm test
+## Tecnologias e estrutura
 
-# 2. Front-end (em outro terminal)
-cd frontend && npm install && npm run dev     # abra a URL exibida pelo Vite
-```
+- Node.js 18+, Express e `pg`.
+- PostgreSQL; tabelas e dados demonstrativos em [`schema.sql`](schema.sql).
+- Interface web servida de `public/`.
+- Rotas, controllers, serviços, configuração da conexão e Swagger em `src/`.
+- Documentos e evidências em `docs/`.
 
-- `API_PROXY_TARGET` (frontend, dev): muda o destino do proxy (padrão `http://localhost:3000`).
-- `VITE_API_URL` (frontend, produção): URL pública da API, se estiver em outro domínio (defina `CORS_ORIGIN` no backend).
-- Se a API estiver offline, o front usa automaticamente o fallback local (localStorage com dados demonstrativos).
-- O login usa Supabase (variáveis em `frontend/.env`), independente da API.
+## Executar localmente
 
-## Deploy no Vercel
+1. Instale Node.js 18+ e PostgreSQL.
+2. No pgAdmin, crie o banco `smartstock` e execute `schema.sql` nele. O script cria as tabelas e adiciona produtos de exemplo quando ainda não houver produtos.
+3. Copie `.env.example` para `.env` e configure `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD` e `DB_NAME`. Não compartilhe nem publique o `.env`.
+4. Abra um terminal nesta pasta e rode:
 
-Suba o repositório inteiro no GitHub e crie **dois projetos** no Vercel apontando para o mesmo repositório, mudando só o *Root Directory*:
+   ```bash
+   npm install
+   npm start
+   ```
 
-| Projeto | Root Directory | Variáveis de ambiente |
+5. Abra `http://localhost:3000` para usar a interface e `http://localhost:3000/api-docs` para consultar a API.
+6. Para entrar na demonstração, use `admin@smartstock.com` e `123456`.
+
+## Endpoints
+
+| Método | Endpoint | Descrição |
 |---|---|---|
-| API | `backend` | **`DATABASE_URL`** (string de conexão do Postgres), `CORS_ORIGIN` = URL do front (ex.: `https://smartstock-front.vercel.app`), opcional `N8N_WEBHOOK_ALERTA` |
-| Front-end | `frontend` | `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_PROJECT_ID`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_PROJECT_ID` (valores do `frontend/.env.example`) e `VITE_API_URL` = URL da API |
+| POST | `/api/auth/login` | Login de demonstração |
+| GET, POST | `/api/produtos` | Listar/pesquisar e cadastrar produtos |
+| GET | `/api/produtos/categorias` | Listar categorias |
+| GET, PUT, DELETE | `/api/produtos/:id` | Consultar, editar e excluir produto |
+| GET, POST | `/api/movimentacoes` | Consultar histórico e registrar entrada/saída |
+| GET | `/api/dashboard` | Indicadores do painel |
+| GET | `/api/relatorios/resumo` | Resumo por categoria |
+| POST | `/api/ia/perguntar` | Consultar informações do estoque |
+| GET | `/api-docs` | Swagger UI interativo |
 
-Depois do primeiro deploy do front, publique a API com a URL dele em `CORS_ORIGIN` e faça um redeploy do front caso `VITE_API_URL` tenha sido definida depois (ela é lida no build).
-No Supabase (Authentication → URL Configuration), adicione a URL do Vercel em *Site URL* e *Redirect URLs*, senão login/recuperação de senha não funcionam.
+Consulte os detalhes e formatos de requisição no Swagger. Regras centrais: movimentações são transacionais; saída sem saldo retorna HTTP 409; dados inválidos retornam 400 e registros inexistentes, 404.
 
-> O banco é PostgreSQL externo, então os dados **persistem** entre deploys. Para Neon, use a integração do Vercel (Storage → Neon) que já cria a `DATABASE_URL`.
+## Entregas acadêmicas
 
-## Estrutura do Repositório
+O plano por aula, com os passos para completar as evidências, está em [`docs/entregas-aulas-6-8.md`](docs/entregas-aulas-6-8.md). Requisitos, arquitetura e modelo de dados estão em `docs/01-requisitos.md`, `docs/02-arquitetura.md` e `docs/03-modelo-banco.md`.
 
-```text
-smartstock/
-├── frontend/      # React + TanStack Start (Flow Compass), conectado à API REST
-├── backend/       # API REST (Node.js + Express) + PostgreSQL + Swagger (+ vercel.json)
-├── automations/   # Fluxo n8n (alerta de estoque crítico)
-├── docs/          # Requisitos, DER, arquitetura, protótipos, briefing do front
-```
+As imagens reais das telas e do Swagger ainda precisam ser capturadas. Adicione-as em `docs/img/` e confira os nomes dos arquivos referenciados antes de entregar. Para comprovar a Aula 8, grave a interface registrando uma movimentação, a resposta da API e a alteração persistida no PostgreSQL.
 
-## Protótipo no Figma
-https://www.figma.com/make/asFXRQ6Tuu3bmfPnCVLtwL/SmartStock-Estoque?t=GPva0oZPbJs0yDf0-1
+## Publicar a API e o Swagger no Render
+
+Este projeto já inclui [`render.yaml`](render.yaml), que configura um serviço web Node e um PostgreSQL para demonstração. A API e a interface publicada ficam no mesmo domínio; o Swagger fica em `/api-docs`.
+
+1. Entre em [Render](https://dashboard.render.com/) e conecte a conta GitHub que contém este repositório.
+2. No painel do Render, crie um **Blueprint** e selecione este repositório. O Render detecta `render.yaml`; revise a criação do serviço `smartstock-api` e do banco `smartstock-db`.
+3. Aguarde o deploy. O painel mostrará um domínio `https://...onrender.com`. A interface fica na raiz (`/`) e a documentação interativa em `https://...onrender.com/api-docs`.
+4. Antes de usar a API, no painel do banco do Render abra **Connect → External**. No pgAdmin, crie um servidor com os dados mostrados (host, porta, usuário e senha; banco de manutenção `smartstock`), conecte, abra o Query Tool e execute o arquivo `schema.sql` deste repositório uma vez. Se o pgAdmin pedir SSL, use o modo indicado pelo painel do Render.
+5. Confira `/api-docs`, entre pela interface com o login demonstrativo e faça uma movimentação. Verifique no pgAdmin se o saldo e o histórico foram atualizados.
+6. Troque neste README o endereço provisório do Swagger pelo domínio real do serviço e salve uma captura da documentação em `docs/img/`.
+
+O Blueprint usa recursos gratuitos apenas para demonstração. No plano gratuito do Render, o serviço web pode dormir após inatividade e o PostgreSQL gratuito expira após 30 dias; para manter API ativa e dados por mais tempo, selecione planos pagos ou use um PostgreSQL externo estável. Nunca coloque a senha do banco no repositório; use variáveis do Render.
