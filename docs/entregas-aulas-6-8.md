@@ -23,7 +23,8 @@ O conteúdo do repositório foi substituído pelo projeto funcional aberto no VS
 - [x] Repositório atualizado com o projeto atual.
 - [x] Swagger local em `http://localhost:3000/api-docs`.
 - [x] README atualizado com instruções de deploy no Render.
-- [ ] Publicar serviço e trocar o link provisório do Swagger no README pelo domínio público.
+- [x] Publicar o serviço e registrar o Swagger: [https://smartstock-api-pj41.onrender.com/api-docs/](https://smartstock-api-pj41.onrender.com/api-docs/).
+- [x] Confirmar API conectada ao PostgreSQL Render; o dashboard respondeu com 5 produtos demonstrativos.
 - [ ] Capturas reais do Swagger em `docs/img/`.
 - [ ] Vídeo mostrando interface, chamada da API, saldo e histórico persistidos no PostgreSQL.
 

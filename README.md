@@ -7,7 +7,7 @@ Projeto Integrador: sistema de gestão de estoque com interface web, API REST em
 - **Protótipo Figma:** https://www.figma.com/make/asFXRQ6Tuu3bmfPnCVLtwL/SmartStock-Estoque?t=GPva0oZPbJs0yDf0-1
 - **Repositório GitHub:** https://github.com/matmancinii/smartstock
 - **Swagger local:** http://localhost:3000/api-docs
-- **Swagger publicado:** depois do deploy, use `https://<dominio-da-api>/api-docs`.
+- **Swagger publicado:** https://smartstock-api-pj41.onrender.com/api-docs/
 
 ## Funcionalidades encontradas no código
 
@@ -73,6 +73,6 @@ Este projeto já inclui [`render.yaml`](render.yaml), que configura um serviço 
 3. Aguarde o deploy. O painel mostrará um domínio `https://...onrender.com`. A interface fica na raiz (`/`) e a documentação interativa em `https://...onrender.com/api-docs`.
 4. Na primeira inicialização, a API aplica `schema.sql` automaticamente no banco Render e cria produtos demonstrativos se ele estiver vazio. Não precisa conectar o pgAdmin nem enviar uma senha para esse passo.
 5. Confira `/api-docs`, entre pela interface com o login demonstrativo e faça uma movimentação. Verifique no pgAdmin se o saldo e o histórico foram atualizados.
-6. Troque neste README o endereço provisório do Swagger pelo domínio real do serviço e salve uma captura da documentação em `docs/img/`.
+6. Swagger público: https://smartstock-api-pj41.onrender.com/api-docs/. Salve uma captura da documentação em `docs/img/`.
 
 O Blueprint usa recursos gratuitos apenas para demonstração. No plano gratuito do Render, o serviço web pode dormir após inatividade e o PostgreSQL gratuito expira após 30 dias; para manter API ativa e dados por mais tempo, selecione planos pagos ou use um PostgreSQL externo estável. Nunca coloque a senha do banco no repositório; use variáveis do Render.
